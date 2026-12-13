@@ -16,13 +16,13 @@
   <meta http-equiv="Content-Security-Policy" content="default-src; img-src 'self' https://www.google-analytics.com; script-src 'self' 'unsafe-inline' https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; manifest-src 'self'; connect-src *;" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#222" />
-  <base href="/2.6.6/" />
+  <base href="/2.6.7/" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" sizes="120x120" href="images/icon_120.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="images/icon_180.png" />
   <title>Dark WebSocket Terminal</title>
   <link rel="preload" href="styles/dwst.css" as="style" />
-  <link rel="preload" href="scripts/dwst.js" as="script" />
+  <link rel="modulepreload" href="scripts/dwst.js" />
   <link rel="preload" href="sprites/return-hover.png" as="image" />
   <link rel="preload" href="sprites/minilogo-hover.png" as="image" />
   <link rel="preload" href="sprites/minilogo-connected.png" as="image" />
@@ -65,7 +65,7 @@
   <div id="js-file-input" style="visibility: hidden;" aria-hidden="true">
     <input type="file" />
   </div>
-  <script src="scripts/dwst.js" charset="UTF-8"></script>
+  <script type="module" src="scripts/dwst.js" charset="UTF-8"></script>
   <script>
     if (self.origin.startsWith('https://dwst.github.io')) {
       (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
