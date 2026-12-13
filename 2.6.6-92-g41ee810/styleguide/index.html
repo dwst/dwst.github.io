@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en" class="sg-root">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;" />
+<title>DWST Style Guide</title>
+<link rel="stylesheet" href="/2.6.6-92-g41ee810/styles/dwst.css" />
+<style>
+.sg-root { scrollbar-color: #a3a39e #f3f3f1; }
+.sg-page { color-scheme: light; margin: 0; padding: 2em 1em 4em; background: #f3f3f1; color: #1c1c1c; font: 16px/1.5 system-ui, sans-serif; }
+.sg-page > header, .sg-page > nav, .sg-page > main { max-width: 60em; margin: 0 auto; }
+.sg-page h1 { font-size: 2em; margin: 0 0 0.5em; }
+.sg-page h2, .sg-page h3 { margin: 0 0 0.5em; }
+.sg-page a { color: #0b57d0; }
+.sg-page section { margin: 1.5em 0; padding: 1.5em; background: #fff; border: 1px solid #d6d6d2; border-radius: 6px; }
+.sg-index { columns: 2; list-style: none; margin: 1em 0 2em; padding: 0; }
+.sg-index__level-1 { font-weight: bold; margin-top: 0.5em; }
+.sg-index__level-2 { padding-left: 1em; }
+.sg-modifier { margin: 1.25em 0 0.4em; font-size: 0.9em; color: #555; }
+.sg-modifier code, .sg-markup { font-family: ui-monospace, monospace; background: #eeeeeb; color: #1c1c1c; }
+.sg-modifier code { padding: 0.1em 0.35em; border-radius: 3px; }
+.sg-example { scrollbar-color: auto; position: relative; overflow: hidden; contain: layout paint; isolation: isolate; margin: 0.4em 0 1em; padding: 12px; border: 1px solid #b9b9b4; border-radius: 4px; background: repeating-conic-gradient(#e6e6e3 0 25%, #fdfdfc 0 50%) 0 0 / 16px 16px; }
+.sg-markup { overflow-x: auto; margin: 1em 0 0; padding: 1em; border-radius: 4px; font-size: 0.85em; }
+</style>
+</head>
+<body class="sg-page">
+<header>
+<h1>DWST Style Guide</h1>
+<p>The styles directory documents all the user interface components that are used to build the DWST user interface. The way we use CSS was inspired by the Philip Walton&#39;s essay &quot;<a href="http://philipwalton.com/articles/css-architecture/">CSS Architecture</a>&quot; and we use <a href="http://getbem.com/naming/">BEM naming</a> for class names.</p>
+</header>
+<nav aria-label="Sections">
+<ul class="sg-index">
+<li class="sg-index__level-1"><a href="#section-1">1 Base &amp; Colors</a></li>
+<li class="sg-index__level-2"><a href="#section-1.1">1.1 Base Style</a></li>
+<li class="sg-index__level-2"><a href="#section-1.2">1.2 Black and White</a></li>
+<li class="sg-index__level-2"><a href="#section-1.3">1.3 Background Colors</a></li>
+<li class="sg-index__level-2"><a href="#section-1.4">1.4 Transparent Overlay Colors</a></li>
+<li class="sg-index__level-2"><a href="#section-1.5">1.5 Text Colors</a></li>
+<li class="sg-index__level-2"><a href="#section-1.6">1.6 Debug Colors</a></li>
+<li class="sg-index__level-1"><a href="#section-2">2 Components</a></li>
+<li class="sg-index__level-2"><a href="#section-2.1">2.1 Time</a></li>
+<li class="sg-index__level-2"><a href="#section-2.2">2.2 Byte Grid</a></li>
+<li class="sg-index__level-2"><a href="#section-2.3">2.3 Direction</a></li>
+<li class="sg-index__level-2"><a href="#section-2.4">2.4 Button</a></li>
+<li class="sg-index__level-2"><a href="#section-2.5">2.5 Prompt</a></li>
+<li class="sg-index__level-2"><a href="#section-2.6">2.6 Text Input</a></li>
+<li class="sg-index__level-2"><a href="#section-2.7">2.7 Bar</a></li>
+<li class="sg-index__level-2"><a href="#section-2.8">2.8 MLog</a></li>
+<li class="sg-index__level-2"><a href="#section-2.9">2.9 Gfx</a></li>
+<li class="sg-index__level-2"><a href="#section-2.10">2.10 Notification</a></li>
+<li class="sg-index__level-2"><a href="#section-2.11">2.11 Log Entry</a></li>
+<li class="sg-index__level-2"><a href="#section-2.12">2.12 Log</a></li>
+<li class="sg-index__level-2"><a href="#section-2.13">2.13 Scroll Area</a></li>
+<li class="sg-index__level-2"><a href="#section-2.14">2.14 Layout</a></li>
+<li class="sg-index__level-2"><a href="#section-2.15">2.15 Debug</a></li>
+</ul>
+</nav>
+<main>
+<section id="section-1">
+<h2>1 Base &amp; Colors</h2>
+
+</section>
+<section id="section-1.1">
+<h3>1.1 Base Style</h3>
+<p>This is the base style that everything else in DWST Style Guide builds upon.</p>
+<div class="sg-example"><div class="dwst-base">
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis, elit ut fringilla viverra, neque mauris maximus mauris, sed dapibus lectus massa in eros. Phasellus ullamcorper sapien arcu, id vestibulum dolor pellentesque et. Mauris sem magna, ultricies vel enim vitae, consequat bibendum quam. Aenean ultrices nulla ac condimentum porttitor. In venenatis aliquet lorem aliquet fringilla. Aenean placerat sodales nisl, ut maximus nisl convallis non. Vestibulum sit amet tempor massa. Curabitur eu dapibus nisl. Proin faucibus tristique tortor, luctus finibus dolor imperdiet eu. Fusce non ligula dictum ante auctor viverra.
+</div></div>
+<pre class="sg-markup"><code>&lt;div class=&quot;dwst-base&quot;&gt;
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis, elit ut fringilla viverra, neque mauris maximus mauris, sed dapibus lectus massa in eros. Phasellus ullamcorper sapien arcu, id vestibulum dolor pellentesque et. Mauris sem magna, ultricies vel enim vitae, consequat bibendum quam. Aenean ultrices nulla ac condimentum porttitor. In venenatis aliquet lorem aliquet fringilla. Aenean placerat sodales nisl, ut maximus nisl convallis non. Vestibulum sit amet tempor massa. Curabitur eu dapibus nisl. Proin faucibus tristique tortor, luctus finibus dolor imperdiet eu. Fusce non ligula dictum ante auctor viverra.
+&lt;/div&gt;</code></pre>
+</section>
+<section id="section-1.2">
+<h3>1.2 Black and White</h3>
+<p>Our highly fashionable selection of black and white. We mostly use black for neutral backgrounds and white for extreme text highlights.</p>
+<p class="sg-modifier"><code>--dwst-color-black</code> our default black</p>
+<div class="sg-example"><div style="height: 2em; width: 2em; border: thin solid #000; background: var(--dwst-color-black);"></div></div>
+<p class="sg-modifier"><code>--dwst-color-black--af</code> for times when our default black just isn&#39;t black enough</p>
+<div class="sg-example"><div style="height: 2em; width: 2em; border: thin solid #000; background: var(--dwst-color-black--af);"></div></div>
+<p class="sg-modifier"><code>--dwst-color-white</code> our default white</p>
+<div class="sg-example"><div style="height: 2em; width: 2em; border: thin solid #000; background: var(--dwst-color-white);"></div></div>
+<p class="sg-modifier"><code>--dwst-color-white--af</code> for times when our default white just isn&#39;t white enough</p>
+<div class="sg-example"><div style="height: 2em; width: 2em; border: thin solid #000; background: var(--dwst-color-white--af);"></div></div>
+<pre class="sg-markup"><code>&lt;div style=&quot;height: 2em; width: 2em; border: thin solid #000; background: var({$modifiers});&quot;&gt;&lt;/div&gt;</code></pre>
+</section>
+<section id="section-1.3">
+<h3>1.3 Background Colors</h3>
+<p>There is a reason why DWST is called dark.</p>
+<p class="sg-modifier"><code>--dwst-color-gray-1</code> #111</p>
+<div class="sg-example"><div style="height: 2em; width: 2em; border: thin solid #000; background: var(--dwst-color-gray-1);"></div></div>
+<p class="sg-modifier"><code>--dwst-color-gray-2</code> #222</p>
+<div class="sg-example"><div style="height: 2em; width: 2em; border: thin solid #000; background: var(--dwst-color-gray-2);"></div></div>
+<p class="sg-modifier"><code>--dwst-color-gray-4</code> #444</p>
+<div class="sg-example"><div style="height: 2em; width: 2em; border: thin solid #000; background: var(--dwst-color-gray-4);"></div></div>
+<p class="sg-modifier"><code>--dwst-color-gray-7</code> #777</p>
+<div class="sg-example"><div style="height: 2em; width: 2em; border: thin solid #000; background: var(--dwst-color-gray-7);"></div></div>
+<p class="sg-modifier"><code>--dwst-color-gray-d</code> #ddd</p>
+<div class="sg-example"><div style="height: 2em; width: 2em; border: thin solid #000; background: var(--dwst-color-gray-d);"></div></div>
+<p class="sg-modifier"><code>--dwst-color-purplified-gray</code> dark purple</p>
+<div class="sg-example"><div style="height: 2em; width: 2em; border: thin solid #000; background: var(--dwst-color-purplified-gray);"></div></div>
+<p class="sg-modifier"><code>--dwst-color-purplified-black</code> insanely dark purple</p>
+<div class="sg-example"><div style="height: 2em; width: 2em; border: thin solid #000; background: var(--dwst-color-purplified-black);"></div></div>
+<pre class="sg-markup"><code>&lt;div style=&quot;height: 2em; width: 2em; border: thin solid #000; background: var({$modifiers});&quot;&gt;&lt;/div&gt;</code></pre>
+</section>
+<section id="section-1.4">
+<h3>1.4 Transparent Overlay Colors</h3>
+<p>Background colors used for overlays that get drawn in front of the content.</p>
+<p class="sg-modifier"><code>--dwst-color-purple--transparent</code> transparent purple background for overlays</p>
+<div class="sg-example"><div style="height: 2em; width: 2em; border: thin solid #000; background: var(--dwst-color-black);">
+  <div style="height: 2em; width: 2em; border: thin solid #000; position: relative; left: 0.5em; top: 0.5em; background: var(--dwst-color-purple--transparent);"></div>
+</div></div>
+<pre class="sg-markup"><code>&lt;div style=&quot;height: 2em; width: 2em; border: thin solid #000; background: var(--dwst-color-black);&quot;&gt;
+  &lt;div style=&quot;height: 2em; width: 2em; border: thin solid #000; position: relative; left: 0.5em; top: 0.5em; background: var({$modifiers});&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</section>
+<section id="section-1.5">
+<h3>1.5 Text Colors</h3>
+<p>Colors used for highlighting (and lowlighting) text.</p>
+<p class="sg-modifier"><code>--dwst-color-blue</code> ...</p>
+<div class="sg-example"><div class="dwst-base" style="background-color: var(--dwst-color-black); color: var(--dwst-color-blue);">
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis, elit ut fringilla viverra, neque mauris maximus mauris, sed dapibus lectus massa in eros. Phasellus ullamcorper sapien arcu, id vestibulum dolor pellentesque et. Mauris sem magna, ultricies vel enim vitae, consequat bibendum quam. Aenean ultrices nulla ac condimentum porttitor. In venenatis aliquet lorem aliquet fringilla. Aenean placerat sodales nisl, ut maximus nisl convallis non. Vestibulum sit amet tempor massa. Curabitur eu dapibus nisl. Proin faucibus tristique tortor, luctus finibus dolor imperdiet eu. Fusce non ligula dictum ante auctor viverra.
+</div></div>
+<p class="sg-modifier"><code>--dwst-color-blue--light</code> ...</p>
+<div class="sg-example"><div class="dwst-base" style="background-color: var(--dwst-color-black); color: var(--dwst-color-blue--light);">
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis, elit ut fringilla viverra, neque mauris maximus mauris, sed dapibus lectus massa in eros. Phasellus ullamcorper sapien arcu, id vestibulum dolor pellentesque et. Mauris sem magna, ultricies vel enim vitae, consequat bibendum quam. Aenean ultrices nulla ac condimentum porttitor. In venenatis aliquet lorem aliquet fringilla. Aenean placerat sodales nisl, ut maximus nisl convallis non. Vestibulum sit amet tempor massa. Curabitur eu dapibus nisl. Proin faucibus tristique tortor, luctus finibus dolor imperdiet eu. Fusce non ligula dictum ante auctor viverra.
+</div></div>
+<p class="sg-modifier"><code>--dwst-color-cyan</code> ...</p>
+<div class="sg-example"><div class="dwst-base" style="background-color: var(--dwst-color-black); color: var(--dwst-color-cyan);">
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis, elit ut fringilla viverra, neque mauris maximus mauris, sed dapibus lectus massa in eros. Phasellus ullamcorper sapien arcu, id vestibulum dolor pellentesque et. Mauris sem magna, ultricies vel enim vitae, consequat bibendum quam. Aenean ultrices nulla ac condimentum porttitor. In venenatis aliquet lorem aliquet fringilla. Aenean placerat sodales nisl, ut maximus nisl convallis non. Vestibulum sit amet tempor massa. Curabitur eu dapibus nisl. Proin faucibus tristique tortor, luctus finibus dolor imperdiet eu. Fusce non ligula dictum ante auctor viverra.
+</div></div>
+<p class="sg-modifier"><code>--dwst-color-cyan--light</code> ...</p>
+<div class="sg-example"><div class="dwst-base" style="background-color: var(--dwst-color-black); color: var(--dwst-color-cyan--light);">
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis, elit ut fringilla viverra, neque mauris maximus mauris, sed dapibus lectus massa in eros. Phasellus ullamcorper sapien arcu, id vestibulum dolor pellentesque et. Mauris sem magna, ultricies vel enim vitae, consequat bibendum quam. Aenean ultrices nulla ac condimentum porttitor. In venenatis aliquet lorem aliquet fringilla. Aenean placerat sodales nisl, ut maximus nisl convallis non. Vestibulum sit amet tempor massa. Curabitur eu dapibus nisl. Proin faucibus tristique tortor, luctus finibus dolor imperdiet eu. Fusce non ligula dictum ante auctor viverra.
+</div></div>
+<p class="sg-modifier"><code>--dwst-color-green</code> ...</p>
+<div class="sg-example"><div class="dwst-base" style="background-color: var(--dwst-color-black); color: var(--dwst-color-green);">
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis, elit ut fringilla viverra, neque mauris maximus mauris, sed dapibus lectus massa in eros. Phasellus ullamcorper sapien arcu, id vestibulum dolor pellentesque et. Mauris sem magna, ultricies vel enim vitae, consequat bibendum quam. Aenean ultrices nulla ac condimentum porttitor. In venenatis aliquet lorem aliquet fringilla. Aenean placerat sodales nisl, ut maximus nisl convallis non. Vestibulum sit amet tempor massa. Curabitur eu dapibus nisl. Proin faucibus tristique tortor, luctus finibus dolor imperdiet eu. Fusce non ligula dictum ante auctor viverra.
+</div></div>
+<p class="sg-modifier"><code>--dwst-color-green--light</code> ...</p>
+<div class="sg-example"><div class="dwst-base" style="background-color: var(--dwst-color-black); color: var(--dwst-color-green--light);">
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis, elit ut fringilla viverra, neque mauris maximus mauris, sed dapibus lectus massa in eros. Phasellus ullamcorper sapien arcu, id vestibulum dolor pellentesque et. Mauris sem magna, ultricies vel enim vitae, consequat bibendum quam. Aenean ultrices nulla ac condimentum porttitor. In venenatis aliquet lorem aliquet fringilla. Aenean placerat sodales nisl, ut maximus nisl convallis non. Vestibulum sit amet tempor massa. Curabitur eu dapibus nisl. Proin faucibus tristique tortor, luctus finibus dolor imperdiet eu. Fusce non ligula dictum ante auctor viverra.
+</div></div>
+<p class="sg-modifier"><code>--dwst-color-pink</code> ...</p>
+<div class="sg-example"><div class="dwst-base" style="background-color: var(--dwst-color-black); color: var(--dwst-color-pink);">
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis, elit ut fringilla viverra, neque mauris maximus mauris, sed dapibus lectus massa in eros. Phasellus ullamcorper sapien arcu, id vestibulum dolor pellentesque et. Mauris sem magna, ultricies vel enim vitae, consequat bibendum quam. Aenean ultrices nulla ac condimentum porttitor. In venenatis aliquet lorem aliquet fringilla. Aenean placerat sodales nisl, ut maximus nisl convallis non. Vestibulum sit amet tempor massa. Curabitur eu dapibus nisl. Proin faucibus tristique tortor, luctus finibus dolor imperdiet eu. Fusce non ligula dictum ante auctor viverra.
+</div></div>
+<p class="sg-modifier"><code>--dwst-color-pink--light</code> ...</p>
+<div class="sg-example"><div class="dwst-base" style="background-color: var(--dwst-color-black); color: var(--dwst-color-pink--light);">
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis, elit ut fringilla viverra, neque mauris maximus mauris, sed dapibus lectus massa in eros. Phasellus ullamcorper sapien arcu, id vestibulum dolor pellentesque et. Mauris sem magna, ultricies vel enim vitae, consequat bibendum quam. Aenean ultrices nulla ac condimentum porttitor. In venenatis aliquet lorem aliquet fringilla. Aenean placerat sodales nisl, ut maximus nisl convallis non. Vestibulum sit amet tempor massa. Curabitur eu dapibus nisl. Proin faucibus tristique tortor, luctus finibus dolor imperdiet eu. Fusce non ligula dictum ante auctor viverra.
+</div></div>
+<p class="sg-modifier"><code>--dwst-color-purple</code> ...</p>
+<div class="sg-example"><div class="dwst-base" style="background-color: var(--dwst-color-black); color: var(--dwst-color-purple);">
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis, elit ut fringilla viverra, neque mauris maximus mauris, sed dapibus lectus massa in eros. Phasellus ullamcorper sapien arcu, id vestibulum dolor pellentesque et. Mauris sem magna, ultricies vel enim vitae, consequat bibendum quam. Aenean ultrices nulla ac condimentum porttitor. In venenatis aliquet lorem aliquet fringilla. Aenean placerat sodales nisl, ut maximus nisl convallis non. Vestibulum sit amet tempor massa. Curabitur eu dapibus nisl. Proin faucibus tristique tortor, luctus finibus dolor imperdiet eu. Fusce non ligula dictum ante auctor viverra.
+</div></div>
+<p class="sg-modifier"><code>--dwst-color-purple--light</code> ...</p>
+<div class="sg-example"><div class="dwst-base" style="background-color: var(--dwst-color-black); color: var(--dwst-color-purple--light);">
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis, elit ut fringilla viverra, neque mauris maximus mauris, sed dapibus lectus massa in eros. Phasellus ullamcorper sapien arcu, id vestibulum dolor pellentesque et. Mauris sem magna, ultricies vel enim vitae, consequat bibendum quam. Aenean ultrices nulla ac condimentum porttitor. In venenatis aliquet lorem aliquet fringilla. Aenean placerat sodales nisl, ut maximus nisl convallis non. Vestibulum sit amet tempor massa. Curabitur eu dapibus nisl. Proin faucibus tristique tortor, luctus finibus dolor imperdiet eu. Fusce non ligula dictum ante auctor viverra.
+</div></div>
+<p class="sg-modifier"><code>--dwst-color-red</code> ...</p>
+<div class="sg-example"><div class="dwst-base" style="background-color: var(--dwst-color-black); color: var(--dwst-color-red);">
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis, elit ut fringilla viverra, neque mauris maximus mauris, sed dapibus lectus massa in eros. Phasellus ullamcorper sapien arcu, id vestibulum dolor pellentesque et. Mauris sem magna, ultricies vel enim vitae, consequat bibendum quam. Aenean ultrices nulla ac condimentum porttitor. In venenatis aliquet lorem aliquet fringilla. Aenean placerat sodales nisl, ut maximus nisl convallis non. Vestibulum sit amet tempor massa. Curabitur eu dapibus nisl. Proin faucibus tristique tortor, luctus finibus dolor imperdiet eu. Fusce non ligula dictum ante auctor viverra.
+</div></div>
+<p class="sg-modifier"><code>--dwst-color-red--light</code> ...</p>
+<div class="sg-example"><div class="dwst-base" style="background-color: var(--dwst-color-black); color: var(--dwst-color-red--light);">
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis, elit ut fringilla viverra, neque mauris maximus mauris, sed dapibus lectus massa in eros. Phasellus ullamcorper sapien arcu, id vestibulum dolor pellentesque et. Mauris sem magna, ultricies vel enim vitae, consequat bibendum quam. Aenean ultrices nulla ac condimentum porttitor. In venenatis aliquet lorem aliquet fringilla. Aenean placerat sodales nisl, ut maximus nisl convallis non. Vestibulum sit amet tempor massa. Curabitur eu dapibus nisl. Proin faucibus tristique tortor, luctus finibus dolor imperdiet eu. Fusce non ligula dictum ante auctor viverra.
+</div></div>
+<p class="sg-modifier"><code>--dwst-color-yellow</code> ...</p>
+<div class="sg-example"><div class="dwst-base" style="background-color: var(--dwst-color-black); color: var(--dwst-color-yellow);">
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis, elit ut fringilla viverra, neque mauris maximus mauris, sed dapibus lectus massa in eros. Phasellus ullamcorper sapien arcu, id vestibulum dolor pellentesque et. Mauris sem magna, ultricies vel enim vitae, consequat bibendum quam. Aenean ultrices nulla ac condimentum porttitor. In venenatis aliquet lorem aliquet fringilla. Aenean placerat sodales nisl, ut maximus nisl convallis non. Vestibulum sit amet tempor massa. Curabitur eu dapibus nisl. Proin faucibus tristique tortor, luctus finibus dolor imperdiet eu. Fusce non ligula dictum ante auctor viverra.
+</div></div>
+<p class="sg-modifier"><code>--dwst-color-yellow--light</code> ...</p>
+<div class="sg-example"><div class="dwst-base" style="background-color: var(--dwst-color-black); color: var(--dwst-color-yellow--light);">
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis, elit ut fringilla viverra, neque mauris maximus mauris, sed dapibus lectus massa in eros. Phasellus ullamcorper sapien arcu, id vestibulum dolor pellentesque et. Mauris sem magna, ultricies vel enim vitae, consequat bibendum quam. Aenean ultrices nulla ac condimentum porttitor. In venenatis aliquet lorem aliquet fringilla. Aenean placerat sodales nisl, ut maximus nisl convallis non. Vestibulum sit amet tempor massa. Curabitur eu dapibus nisl. Proin faucibus tristique tortor, luctus finibus dolor imperdiet eu. Fusce non ligula dictum ante auctor viverra.
+</div></div>
+<p class="sg-modifier"><code>--dwst-color-gray</code> ...</p>
+<div class="sg-example"><div class="dwst-base" style="background-color: var(--dwst-color-black); color: var(--dwst-color-gray);">
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis, elit ut fringilla viverra, neque mauris maximus mauris, sed dapibus lectus massa in eros. Phasellus ullamcorper sapien arcu, id vestibulum dolor pellentesque et. Mauris sem magna, ultricies vel enim vitae, consequat bibendum quam. Aenean ultrices nulla ac condimentum porttitor. In venenatis aliquet lorem aliquet fringilla. Aenean placerat sodales nisl, ut maximus nisl convallis non. Vestibulum sit amet tempor massa. Curabitur eu dapibus nisl. Proin faucibus tristique tortor, luctus finibus dolor imperdiet eu. Fusce non ligula dictum ante auctor viverra.
+</div></div>
+<p class="sg-modifier"><code>--dwst-color-gray--light</code> ...</p>
+<div class="sg-example"><div class="dwst-base" style="background-color: var(--dwst-color-black); color: var(--dwst-color-gray--light);">
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis, elit ut fringilla viverra, neque mauris maximus mauris, sed dapibus lectus massa in eros. Phasellus ullamcorper sapien arcu, id vestibulum dolor pellentesque et. Mauris sem magna, ultricies vel enim vitae, consequat bibendum quam. Aenean ultrices nulla ac condimentum porttitor. In venenatis aliquet lorem aliquet fringilla. Aenean placerat sodales nisl, ut maximus nisl convallis non. Vestibulum sit amet tempor massa. Curabitur eu dapibus nisl. Proin faucibus tristique tortor, luctus finibus dolor imperdiet eu. Fusce non ligula dictum ante auctor viverra.
+</div></div>
+<pre class="sg-markup"><code>&lt;div class=&quot;dwst-base&quot; style=&quot;background-color: var(--dwst-color-black); color: var({$modifiers});&quot;&gt;
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis, elit ut fringilla viverra, neque mauris maximus mauris, sed dapibus lectus massa in eros. Phasellus ullamcorper sapien arcu, id vestibulum dolor pellentesque et. Mauris sem magna, ultricies vel enim vitae, consequat bibendum quam. Aenean ultrices nulla ac condimentum porttitor. In venenatis aliquet lorem aliquet fringilla. Aenean placerat sodales nisl, ut maximus nisl convallis non. Vestibulum sit amet tempor massa. Curabitur eu dapibus nisl. Proin faucibus tristique tortor, luctus finibus dolor imperdiet eu. Fusce non ligula dictum ante auctor viverra.
+&lt;/div&gt;</code></pre>
+</section>
+<section id="section-1.6">
+<h3>1.6 Debug Colors</h3>
+<p>We us these colors as backgrounds for development tools, such as layout aids that are not part of a typical user experience.</p>
+<p class="sg-modifier"><code>--dwst-color-debug-brown</code> ...</p>
+<div class="sg-example"><div style="height: 2em; width: 2em; border: thin solid #000; background: var(--dwst-color-debug-brown);"></div></div>
+<p class="sg-modifier"><code>--dwst-color-debug-orange</code> ...</p>
+<div class="sg-example"><div style="height: 2em; width: 2em; border: thin solid #000; background: var(--dwst-color-debug-orange);"></div></div>
+<pre class="sg-markup"><code>&lt;div style=&quot;height: 2em; width: 2em; border: thin solid #000; background: var({$modifiers});&quot;&gt;&lt;/div&gt;</code></pre>
+</section>
+<section id="section-2">
+<h2>2 Components</h2>
+
+</section>
+<section id="section-2.1">
+<h3>2.1 Time</h3>
+<p>Default - The basic version used for time stamps</p>
+<p class="sg-modifier"><code>--placeholder</code> Transparent placeholder for making layout space reservation</p>
+<div class="sg-example"><div class="dwst-base">
+  <span class="dwst-time dwst-time--placeholder">00:00<span class="dwst-time__sec">:00</span></span>
+</div></div>
+<p class="sg-modifier"><code>--panel</code> Panel widget version</p>
+<div class="sg-example"><div class="dwst-base">
+  <span class="dwst-time dwst-time--panel">00:00<span class="dwst-time__sec">:00</span></span>
+</div></div>
+<pre class="sg-markup"><code>&lt;div class=&quot;dwst-base&quot;&gt;
+  &lt;span class=&quot;dwst-time dwst-time{$modifiers}&quot;&gt;00:00&lt;span class=&quot;dwst-time__sec&quot;&gt;:00&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+</section>
+<section id="section-2.2">
+<h3>2.2 Byte Grid</h3>
+<p>Default - Always show all item pairs</p>
+<p class="sg-modifier"><code>--less-than-three</code> Hide the last two item pairs in mobile (only makes sense when they are both empty)</p>
+<div class="sg-example"><div class="dwst-base">
+  <span class="dwst-byte-grid dwst-byte-grid--less-than-three">
+    <span class="dwst-byte-grid__item">83 e9 59 50</span> <span class="dwst-byte-grid__item">..YP</span>
+    <span class="dwst-byte-grid__item">a5 90 25 44</span> <span class="dwst-byte-grid__item">..%D</span>
+    <span class="dwst-byte-grid__item">18 71 c6 0c</span> <span class="dwst-byte-grid__item">.q..</span>
+    <span class="dwst-byte-grid__item">4e 57 a3 c3</span> <span class="dwst-byte-grid__item">NW..</span>
+  </span>
+  <span class="dwst-byte-grid dwst-byte-grid--less-than-three">
+    <span class="dwst-byte-grid__item">81 32 0f 00</span> <span class="dwst-byte-grid__item">.2..</span>
+    <span class="dwst-byte-grid__item"></span> <span class="dwst-byte-grid__item">    </span>
+    <span class="dwst-byte-grid__item"></span> <span class="dwst-byte-grid__item">    </span>
+    <span class="dwst-byte-grid__item"></span> <span class="dwst-byte-grid__item">    </span>
+  </span>
+</div></div>
+<pre class="sg-markup"><code>&lt;div class=&quot;dwst-base&quot;&gt;
+  &lt;span class=&quot;dwst-byte-grid dwst-byte-grid{$modifiers}&quot;&gt;
+    &lt;span class=&quot;dwst-byte-grid__item&quot;&gt;83 e9 59 50&lt;/span&gt; &lt;span class=&quot;dwst-byte-grid__item&quot;&gt;..YP&lt;/span&gt;
+    &lt;span class=&quot;dwst-byte-grid__item&quot;&gt;a5 90 25 44&lt;/span&gt; &lt;span class=&quot;dwst-byte-grid__item&quot;&gt;..%D&lt;/span&gt;
+    &lt;span class=&quot;dwst-byte-grid__item&quot;&gt;18 71 c6 0c&lt;/span&gt; &lt;span class=&quot;dwst-byte-grid__item&quot;&gt;.q..&lt;/span&gt;
+    &lt;span class=&quot;dwst-byte-grid__item&quot;&gt;4e 57 a3 c3&lt;/span&gt; &lt;span class=&quot;dwst-byte-grid__item&quot;&gt;NW..&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;span class=&quot;dwst-byte-grid dwst-byte-grid{$modifiers}&quot;&gt;
+    &lt;span class=&quot;dwst-byte-grid__item&quot;&gt;81 32 0f 00&lt;/span&gt; &lt;span class=&quot;dwst-byte-grid__item&quot;&gt;.2..&lt;/span&gt;
+    &lt;span class=&quot;dwst-byte-grid__item&quot;&gt;&lt;/span&gt; &lt;span class=&quot;dwst-byte-grid__item&quot;&gt;    &lt;/span&gt;
+    &lt;span class=&quot;dwst-byte-grid__item&quot;&gt;&lt;/span&gt; &lt;span class=&quot;dwst-byte-grid__item&quot;&gt;    &lt;/span&gt;
+    &lt;span class=&quot;dwst-byte-grid__item&quot;&gt;&lt;/span&gt; &lt;span class=&quot;dwst-byte-grid__item&quot;&gt;    &lt;/span&gt;
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre>
+</section>
+<section id="section-2.3">
+<h3>2.3 Direction</h3>
+<p>The communication direction indicator is used to tell the users what caused specific messages to get printed.</p>
+<p class="sg-modifier"><code>--sent</code> sent message indicator</p>
+<div class="sg-example"><div class="dwst-base">
+  <span class="dwst-direction dwst-direction--sent">communication direction:</span>
+</div></div>
+<p class="sg-modifier"><code>--received</code> received message indicator</p>
+<div class="sg-example"><div class="dwst-base">
+  <span class="dwst-direction dwst-direction--received">communication direction:</span>
+</div></div>
+<p class="sg-modifier"><code>--command</code> executed command indicator</p>
+<div class="sg-example"><div class="dwst-base">
+  <span class="dwst-direction dwst-direction--command">communication direction:</span>
+</div></div>
+<p class="sg-modifier"><code>--error</code> error message indicator</p>
+<div class="sg-example"><div class="dwst-base">
+  <span class="dwst-direction dwst-direction--error">communication direction:</span>
+</div></div>
+<p class="sg-modifier"><code>--warning</code> warning message indicator</p>
+<div class="sg-example"><div class="dwst-base">
+  <span class="dwst-direction dwst-direction--warning">communication direction:</span>
+</div></div>
+<p class="sg-modifier"><code>--system</code> system message indicator</p>
+<div class="sg-example"><div class="dwst-base">
+  <span class="dwst-direction dwst-direction--system">communication direction:</span>
+</div></div>
+<pre class="sg-markup"><code>&lt;div class=&quot;dwst-base&quot;&gt;
+  &lt;span class=&quot;dwst-direction dwst-direction{$modifiers}&quot;&gt;communication direction:&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+</section>
+<section id="section-2.4">
+<h3>2.4 Button</h3>
+<p>Buttons are used to navigate the app and execute commands without a keyboard. The buttons have an alternative simple form for cases when images are still loading or fail to load entirely. The examples below shows both the regular form and then the simple form for each button.</p>
+<p class="sg-modifier"><code>--send</code> send button for sending text and executing commands</p>
+<div class="sg-example"><div class="dwst-base">
+  <button class="dwst-button dwst-button--send" aria-label="action description"></button>
+  <button class="dwst-button dwst-button--send" aria-label="action description" style="background-image: none;"></button>
+</div></div>
+<p class="sg-modifier"><code>--splash</code> splash button for navigating back to &quot;home screen&quot;</p>
+<div class="sg-example"><div class="dwst-base">
+  <button class="dwst-button dwst-button--splash" aria-label="action description"></button>
+  <button class="dwst-button dwst-button--splash" aria-label="action description" style="background-image: none;"></button>
+</div></div>
+<p class="sg-modifier"><code>--splash-connected</code> special splash button for an active connection</p>
+<div class="sg-example"><div class="dwst-base">
+  <button class="dwst-button dwst-button--splash-connected" aria-label="action description"></button>
+  <button class="dwst-button dwst-button--splash-connected" aria-label="action description" style="background-image: none;"></button>
+</div></div>
+<pre class="sg-markup"><code>&lt;div class=&quot;dwst-base&quot;&gt;
+  &lt;button class=&quot;dwst-button dwst-button{$modifiers}&quot; aria-label=&quot;action description&quot;&gt;&lt;/button&gt;
+  &lt;button class=&quot;dwst-button dwst-button{$modifiers}&quot; aria-label=&quot;action description&quot; style=&quot;background-image: none;&quot;&gt;&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+</section>
+<section id="section-2.5">
+<h3>2.5 Prompt</h3>
+<p>Prompts are used by users to execute arbitrary commands.</p>
+<div class="sg-example"><div class="dwst-base">
+  <div class="dwst-prompt">
+    <div class="dwst-prompt__input">
+      <label for="sg-prompt-input" style="position: absolute; left: -10000px;">command prompt</label>
+      <input class="dwst-text-input" id="sg-prompt-input" type="text" value="example user input">
+    </div>
+    <div class="dwst-prompt__button">
+      <button class="dwst-button dwst-button--send" aria-label="send"></button>
+    </div>
+  </div>
+</div></div>
+<pre class="sg-markup"><code>&lt;div class=&quot;dwst-base&quot;&gt;
+  &lt;div class=&quot;dwst-prompt&quot;&gt;
+    &lt;div class=&quot;dwst-prompt__input&quot;&gt;
+      &lt;label for=&quot;sg-prompt-input&quot; style=&quot;position: absolute; left: -10000px;&quot;&gt;command prompt&lt;/label&gt;
+      &lt;input class=&quot;dwst-text-input&quot; id=&quot;sg-prompt-input&quot; type=&quot;text&quot; value=&quot;example user input&quot;&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;dwst-prompt__button&quot;&gt;
+      &lt;button class=&quot;dwst-button dwst-button--send&quot; aria-label=&quot;send&quot;&gt;&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</section>
+<section id="section-2.6">
+<h3>2.6 Text Input</h3>
+<p>Basic text input. The text inputs adapt their size based on the containing element.</p>
+<div class="sg-example"><div class="dwst-base" style="position: relative; height: 30px;">
+  <input class="dwst-text-input" id="sg-text-input" type="text" value="example user input">
+</div></div>
+<pre class="sg-markup"><code>&lt;div class=&quot;dwst-base&quot; style=&quot;position: relative; height: 30px;&quot;&gt;
+  &lt;input class=&quot;dwst-text-input&quot; id=&quot;sg-text-input&quot; type=&quot;text&quot; value=&quot;example user input&quot;&gt;
+&lt;/div&gt;</code></pre>
+</section>
+<section id="section-2.7">
+<h3>2.7 Bar</h3>
+<p>The bottom bar. Ties together the more graphical part of the user interface.</p>
+<div class="sg-example"><div class="dwst-base">
+  <div class="dwst-bar">
+    <div class="dwst-bar__item dwst-time dwst-time--panel" id="clock1">12:34<span class="dwst-time__sec">:56</span></div>
+    <div class="dwst-bar__item dwst-bar__item--grow"><div class="dwst-prompt">
+      <div class="dwst-prompt__input">
+        <label for="sg-bar-input" style="position: absolute; left: -10000px;">command prompt</label>
+        <input class="dwst-text-input" id="sg-bar-input" type="text" value="example user input">
+      </div>
+      <div class="dwst-prompt__button">
+        <button class="dwst-button dwst-button--send" aria-label="send"></button>
+      </div>
+    </div></div>
+    <div class="dwst-bar__item"><button class="dwst-button dwst-button--splash" aria-label="menu"></button></div>
+  </div>
+</div></div>
+<pre class="sg-markup"><code>&lt;div class=&quot;dwst-base&quot;&gt;
+  &lt;div class=&quot;dwst-bar&quot;&gt;
+    &lt;div class=&quot;dwst-bar__item dwst-time dwst-time--panel&quot; id=&quot;clock1&quot;&gt;12:34&lt;span class=&quot;dwst-time__sec&quot;&gt;:56&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;dwst-bar__item dwst-bar__item--grow&quot;&gt;&lt;div class=&quot;dwst-prompt&quot;&gt;
+      &lt;div class=&quot;dwst-prompt__input&quot;&gt;
+        &lt;label for=&quot;sg-bar-input&quot; style=&quot;position: absolute; left: -10000px;&quot;&gt;command prompt&lt;/label&gt;
+        &lt;input class=&quot;dwst-text-input&quot; id=&quot;sg-bar-input&quot; type=&quot;text&quot; value=&quot;example user input&quot;&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;dwst-prompt__button&quot;&gt;
+        &lt;button class=&quot;dwst-button dwst-button--send&quot; aria-label=&quot;send&quot;&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;dwst-bar__item&quot;&gt;&lt;button class=&quot;dwst-button dwst-button--splash&quot; aria-label=&quot;menu&quot;&gt;&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</section>
+<section id="section-2.8">
+<h3>2.8 MLog</h3>
+<p>Single textual log entry with formatting and line break support.</p>
+<div class="sg-example"><div class="dwst-base">
+  <span class="dwst-mlog"><span class="dwst-mlog__h1">Level 1 Heading</span>
+<span class="dwst-mlog__h2">Level 2 Heading</span>
+unformatted text
+something <span class="dwst-mlog__strong">important</span>
+help for a <span class="dwst-mlog__help-link-wrapper"><a class="dwst-mlog__help-link" href="#" title="/help command">command</a></span>
+help on a <span class="dwst-mlog__help-link-wrapper"><a class="dwst-mlog__help-link" href="#" title="/help #topic">#topic</a></span>
+<a class="dwst-mlog__command-link" href="#" title="/command example">/command example</a>
+<span class="dwst-mlog__help-link-wrapper"><a class="dwst-mlog__help-link dwst-mlog__help-link--warning" href="#" title="/help #privacy">warning link</a></span>
+<a href="https://example.com/" target="_blank" rel="noopener" class="dwst-mlog__link">external link</a>
+<span class="dwst-mlog__syntax">/syntax [example]</span>
+<span class="dwst-mlog__code">code example</span>
+<span class="dwst-mlog__control" title="LINE FEED">(LF)</span>
+<span class="dwst-mlog__hexline"><span class="dwst-byte-grid"><span class="dwst-byte-grid__item">68 65 78 20</span><span class="dwst-byte-grid__item">hex </span><span class="dwst-byte-grid__item">65 78 61 6d</span><span class="dwst-byte-grid__item">exam</span><span class="dwst-byte-grid__item">70 6c 65</span><span class="dwst-byte-grid__item">ple </span><span class="dwst-byte-grid__item"></span><span class="dwst-byte-grid__item">    </span></span></span>
+forced linebreak (<br class="dwst-mlog__br">)
+empty row under a <span class="dwst-mlog__help-link-wrapper"><a class="dwst-mlog__help-link dwst-mlog__help-link--spacing" href="#" title="/help help">help</a></span> link
+comma for listing <span class="dwst-mlog__help-link-wrapper dwst-mlog__help-link-wrapper--nowrap"><a class="dwst-mlog__help-link" href="#" title="/help help">help</a>,</span> links
+<span class="dwst-mlog dwst-mlog--text-data">Long&nbsp;no-break&nbsp;line?&nbsp;Question&nbsp;marks&nbsp;don't&nbsp;break&nbsp;it&nbsp;doesn't&nbsp;break&nbsp;in&nbsp;"text&nbsp;data"&nbsp;mode.</span>
+<span class="dwst-mlog dwst-mlog--truncated">
+long truncated content
+long truncated content
+long truncated content
+long truncated content
+long truncated content
+long truncated content
+long truncated content
+long truncated content
+long truncated content
+long truncated content
+long truncated content
+long truncated content
+</span>
+</div></div>
+<pre class="sg-markup"><code>&lt;div class=&quot;dwst-base&quot;&gt;
+  &lt;span class=&quot;dwst-mlog&quot;&gt;&lt;span class=&quot;dwst-mlog__h1&quot;&gt;Level 1 Heading&lt;/span&gt;
+&lt;span class=&quot;dwst-mlog__h2&quot;&gt;Level 2 Heading&lt;/span&gt;
+unformatted text
+something &lt;span class=&quot;dwst-mlog__strong&quot;&gt;important&lt;/span&gt;
+help for a &lt;span class=&quot;dwst-mlog__help-link-wrapper&quot;&gt;&lt;a class=&quot;dwst-mlog__help-link&quot; href=&quot;#&quot; title=&quot;/help command&quot;&gt;command&lt;/a&gt;&lt;/span&gt;
+help on a &lt;span class=&quot;dwst-mlog__help-link-wrapper&quot;&gt;&lt;a class=&quot;dwst-mlog__help-link&quot; href=&quot;#&quot; title=&quot;/help #topic&quot;&gt;#topic&lt;/a&gt;&lt;/span&gt;
+&lt;a class=&quot;dwst-mlog__command-link&quot; href=&quot;#&quot; title=&quot;/command example&quot;&gt;/command example&lt;/a&gt;
+&lt;span class=&quot;dwst-mlog__help-link-wrapper&quot;&gt;&lt;a class=&quot;dwst-mlog__help-link dwst-mlog__help-link--warning&quot; href=&quot;#&quot; title=&quot;/help #privacy&quot;&gt;warning link&lt;/a&gt;&lt;/span&gt;
+&lt;a href=&quot;https://example.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; class=&quot;dwst-mlog__link&quot;&gt;external link&lt;/a&gt;
+&lt;span class=&quot;dwst-mlog__syntax&quot;&gt;/syntax [example]&lt;/span&gt;
+&lt;span class=&quot;dwst-mlog__code&quot;&gt;code example&lt;/span&gt;
+&lt;span class=&quot;dwst-mlog__control&quot; title=&quot;LINE FEED&quot;&gt;(LF)&lt;/span&gt;
+&lt;span class=&quot;dwst-mlog__hexline&quot;&gt;&lt;span class=&quot;dwst-byte-grid&quot;&gt;&lt;span class=&quot;dwst-byte-grid__item&quot;&gt;68 65 78 20&lt;/span&gt;&lt;span class=&quot;dwst-byte-grid__item&quot;&gt;hex &lt;/span&gt;&lt;span class=&quot;dwst-byte-grid__item&quot;&gt;65 78 61 6d&lt;/span&gt;&lt;span class=&quot;dwst-byte-grid__item&quot;&gt;exam&lt;/span&gt;&lt;span class=&quot;dwst-byte-grid__item&quot;&gt;70 6c 65&lt;/span&gt;&lt;span class=&quot;dwst-byte-grid__item&quot;&gt;ple &lt;/span&gt;&lt;span class=&quot;dwst-byte-grid__item&quot;&gt;&lt;/span&gt;&lt;span class=&quot;dwst-byte-grid__item&quot;&gt;    &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+forced linebreak (&lt;br class=&quot;dwst-mlog__br&quot;&gt;)
+empty row under a &lt;span class=&quot;dwst-mlog__help-link-wrapper&quot;&gt;&lt;a class=&quot;dwst-mlog__help-link dwst-mlog__help-link--spacing&quot; href=&quot;#&quot; title=&quot;/help help&quot;&gt;help&lt;/a&gt;&lt;/span&gt; link
+comma for listing &lt;span class=&quot;dwst-mlog__help-link-wrapper dwst-mlog__help-link-wrapper--nowrap&quot;&gt;&lt;a class=&quot;dwst-mlog__help-link&quot; href=&quot;#&quot; title=&quot;/help help&quot;&gt;help&lt;/a&gt;,&lt;/span&gt; links
+&lt;span class=&quot;dwst-mlog dwst-mlog--text-data&quot;&gt;Long&amp;nbsp;no-break&amp;nbsp;line?&amp;nbsp;Question&amp;nbsp;marks&amp;nbsp;don&#39;t&amp;nbsp;break&amp;nbsp;it&amp;nbsp;doesn&#39;t&amp;nbsp;break&amp;nbsp;in&amp;nbsp;&quot;text&amp;nbsp;data&quot;&amp;nbsp;mode.&lt;/span&gt;
+&lt;span class=&quot;dwst-mlog dwst-mlog--truncated&quot;&gt;
+long truncated content
+long truncated content
+long truncated content
+long truncated content
+long truncated content
+long truncated content
+long truncated content
+long truncated content
+long truncated content
+long truncated content
+long truncated content
+long truncated content
+&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+</section>
+<section id="section-2.9">
+<h3>2.9 Gfx</h3>
+<p>We use the gfx component is used for colorful &quot;ascii art&quot;. Each line is 110 characters long. The line contents are aligned left when all of the characters fit on the screen. The line contents are centered on smaller screens where some of the characters won&#39;t fit on the screen. In the app we use javascript to snap the centering to the monospace character grid. Perhaps it is possible to make the snapping work with pure CSS some day. The first line in the example markup is an attempt to visualize safe areas for different breakpoints. The component supports 20 colors all thought the two blacks (0 and a) are perhaps not so useful since we would typically have a dark background.</p>
+<div class="sg-example"><div class="dwst-base">
+  <div class="dwst-gfx">
+    <div class="dwst-gfx__content">
+      <div class="dwst-gfx__line"><span class="dwst-gfx__element">.       HH.      dd .        ..  TT    ..        ..        ..        ..    TT  ..        . dd      .HH       .</span></div>
+      <div class="dwst-gfx__line"><span class="dwst-gfx__element dwst-gfx__element--color-0">00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000</span></div>
+      <div class="dwst-gfx__line"><span class="dwst-gfx__element dwst-gfx__element--color-1">11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111</span></div>
+      <div class="dwst-gfx__line"><span class="dwst-gfx__element dwst-gfx__element--color-2">22222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222</span></div>
+      <div class="dwst-gfx__line"><span class="dwst-gfx__element dwst-gfx__element--color-3">33333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333</span></div>
+      <div class="dwst-gfx__line"><span class="dwst-gfx__element dwst-gfx__element--color-4">44444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444</span></div>
+      <div class="dwst-gfx__line"><span class="dwst-gfx__element dwst-gfx__element--color-5">55555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555</span></div>
+      <div class="dwst-gfx__line"><span class="dwst-gfx__element dwst-gfx__element--color-6">66666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666</span></div>
+      <div class="dwst-gfx__line"><span class="dwst-gfx__element dwst-gfx__element--color-7">77777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777</span></div>
+      <div class="dwst-gfx__line"><span class="dwst-gfx__element dwst-gfx__element--color-8">88888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888</span></div>
+      <div class="dwst-gfx__line"><span class="dwst-gfx__element dwst-gfx__element--color-9">99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999</span></div>
+      <div class="dwst-gfx__line"><span class="dwst-gfx__element dwst-gfx__element--color-a">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</span></div>
+      <div class="dwst-gfx__line"><span class="dwst-gfx__element dwst-gfx__element--color-b">bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</span></div>
+      <div class="dwst-gfx__line"><span class="dwst-gfx__element dwst-gfx__element--color-c">cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc</span></div>
+      <div class="dwst-gfx__line"><span class="dwst-gfx__element dwst-gfx__element--color-d">dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd</span></div>
+      <div class="dwst-gfx__line"><span class="dwst-gfx__element dwst-gfx__element--color-e">eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee</span></div>
+      <div class="dwst-gfx__line"><span class="dwst-gfx__element dwst-gfx__element--color-f">ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff</span></div>
+      <div class="dwst-gfx__line"><span class="dwst-gfx__element dwst-gfx__element--color-g">gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg</span></div>
+      <div class="dwst-gfx__line"><span class="dwst-gfx__element dwst-gfx__element--color-h">hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh</span></div>
+      <div class="dwst-gfx__line"><span class="dwst-gfx__element dwst-gfx__element--color-i">iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</span></div>
+      <div class="dwst-gfx__line"><span class="dwst-gfx__element dwst-gfx__element--color-j">jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj</span></div>
+      <div class="dwst-gfx__background"></div>
+    </div>
+  </div>
+</div></div>
+<pre class="sg-markup"><code>&lt;div class=&quot;dwst-base&quot;&gt;
+  &lt;div class=&quot;dwst-gfx&quot;&gt;
+    &lt;div class=&quot;dwst-gfx__content&quot;&gt;
+      &lt;div class=&quot;dwst-gfx__line&quot;&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.       HH.      dd .        ..  TT    ..        ..        ..        ..    TT  ..        . dd      .HH       .&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;dwst-gfx__line&quot;&gt;&lt;span class=&quot;dwst-gfx__element dwst-gfx__element--color-0&quot;&gt;00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;dwst-gfx__line&quot;&gt;&lt;span class=&quot;dwst-gfx__element dwst-gfx__element--color-1&quot;&gt;11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;dwst-gfx__line&quot;&gt;&lt;span class=&quot;dwst-gfx__element dwst-gfx__element--color-2&quot;&gt;22222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;dwst-gfx__line&quot;&gt;&lt;span class=&quot;dwst-gfx__element dwst-gfx__element--color-3&quot;&gt;33333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;dwst-gfx__line&quot;&gt;&lt;span class=&quot;dwst-gfx__element dwst-gfx__element--color-4&quot;&gt;44444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;dwst-gfx__line&quot;&gt;&lt;span class=&quot;dwst-gfx__element dwst-gfx__element--color-5&quot;&gt;55555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;dwst-gfx__line&quot;&gt;&lt;span class=&quot;dwst-gfx__element dwst-gfx__element--color-6&quot;&gt;66666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;dwst-gfx__line&quot;&gt;&lt;span class=&quot;dwst-gfx__element dwst-gfx__element--color-7&quot;&gt;77777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;dwst-gfx__line&quot;&gt;&lt;span class=&quot;dwst-gfx__element dwst-gfx__element--color-8&quot;&gt;88888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;dwst-gfx__line&quot;&gt;&lt;span class=&quot;dwst-gfx__element dwst-gfx__element--color-9&quot;&gt;99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;dwst-gfx__line&quot;&gt;&lt;span class=&quot;dwst-gfx__element dwst-gfx__element--color-a&quot;&gt;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;dwst-gfx__line&quot;&gt;&lt;span class=&quot;dwst-gfx__element dwst-gfx__element--color-b&quot;&gt;bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;dwst-gfx__line&quot;&gt;&lt;span class=&quot;dwst-gfx__element dwst-gfx__element--color-c&quot;&gt;cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;dwst-gfx__line&quot;&gt;&lt;span class=&quot;dwst-gfx__element dwst-gfx__element--color-d&quot;&gt;dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;dwst-gfx__line&quot;&gt;&lt;span class=&quot;dwst-gfx__element dwst-gfx__element--color-e&quot;&gt;eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;dwst-gfx__line&quot;&gt;&lt;span class=&quot;dwst-gfx__element dwst-gfx__element--color-f&quot;&gt;ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;dwst-gfx__line&quot;&gt;&lt;span class=&quot;dwst-gfx__element dwst-gfx__element--color-g&quot;&gt;gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;dwst-gfx__line&quot;&gt;&lt;span class=&quot;dwst-gfx__element dwst-gfx__element--color-h&quot;&gt;hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;dwst-gfx__line&quot;&gt;&lt;span class=&quot;dwst-gfx__element dwst-gfx__element--color-i&quot;&gt;iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;dwst-gfx__line&quot;&gt;&lt;span class=&quot;dwst-gfx__element dwst-gfx__element--color-j&quot;&gt;jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;dwst-gfx__background&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</section>
+<section id="section-2.10">
+<h3>2.10 Notification</h3>
+<p>Notifications are used to inform users about pressing matters. Currently there is only one telling the user that auto scrolling is disabled at the moment.</p>
+<div class="sg-example"><div class="dwst-base">
+  <div class="dwst-notification">
+    <a href="#" class="dwst-notification__link">scroll to bottom</a>
+  </div>
+</div></div>
+<pre class="sg-markup"><code>&lt;div class=&quot;dwst-base&quot;&gt;
+  &lt;div class=&quot;dwst-notification&quot;&gt;
+    &lt;a href=&quot;#&quot; class=&quot;dwst-notification__link&quot;&gt;scroll to bottom&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</section>
+<section id="section-2.11">
+<h3>2.11 Log Entry</h3>
+<p>A single log entry with timestamp direction and content. The timestamp is only visible on bigger screens. The direction indicator is chopped to a single character on small screen sizes.</p>
+<div class="sg-example"><div class="dwst-base">
+  <div class="dwst-log-entry">
+    <span class="dwst-log-entry__time dwst-time">10:39<span class="dwst-time__sec">:58</span></span>
+    <span class="dwst-log-entry__direction dwst-direction dwst-direction--system">system:</span>
+    <span class="dwst-log-entry__content dwst-mlog">Connection established.</span>
+  </div>
+</div></div>
+<pre class="sg-markup"><code>&lt;div class=&quot;dwst-base&quot;&gt;
+  &lt;div class=&quot;dwst-log-entry&quot;&gt;
+    &lt;span class=&quot;dwst-log-entry__time dwst-time&quot;&gt;10:39&lt;span class=&quot;dwst-time__sec&quot;&gt;:58&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;dwst-log-entry__direction dwst-direction dwst-direction--system&quot;&gt;system:&lt;/span&gt;
+    &lt;span class=&quot;dwst-log-entry__content dwst-mlog&quot;&gt;Connection established.&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</section>
+<section id="section-2.12">
+<h3>2.12 Log</h3>
+<p>The log component is used for vertical phrasing. It supports clearing the screen and adds empty lines to make reading the message flow easier. Clearing doesn&#39;t behave correctly in the styleguide since it is dependent on hard coded values and the height of the screen. The clearing works by adding an element that causes the log to become long enough so that the old content gets scrolled outside the area currently visible on the screen.</p>
+<div class="sg-example"><div class="dwst-base">
+  <div class="dwst-log">
+    <div class="dwst-log__item">Log item before clearing screen</div>
+    <div class="dwst-log__clear"></div>
+    <div class="dwst-log__item">Log item after clearing screen</div>
+    <div class="dwst-log__item dwst-log__item--command">Log items marked as commands have an empty line before them</div>
+  </div>
+</div></div>
+<pre class="sg-markup"><code>&lt;div class=&quot;dwst-base&quot;&gt;
+  &lt;div class=&quot;dwst-log&quot;&gt;
+    &lt;div class=&quot;dwst-log__item&quot;&gt;Log item before clearing screen&lt;/div&gt;
+    &lt;div class=&quot;dwst-log__clear&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;dwst-log__item&quot;&gt;Log item after clearing screen&lt;/div&gt;
+    &lt;div class=&quot;dwst-log__item dwst-log__item--command&quot;&gt;Log items marked as commands have an empty line before them&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</section>
+<section id="section-2.13">
+<h3>2.13 Scroll Area</h3>
+<p>Since terminal contents do not always fit on the screen in their entirety.</p>
+<div class="sg-example"><div class="dwst-scroll-area" style="height: 45px;">
+  <div class="dwst-scroll-area__content">
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis, elit ut fringilla viverra, neque mauris maximus mauris, sed dapibus lectus massa in eros. Phasellus ullamcorper sapien arcu, id vestibulum dolor pellentesque et. Mauris sem magna, ultricies vel enim vitae, consequat bibendum quam. Aenean ultrices nulla ac condimentum porttitor. In venenatis aliquet lorem aliquet fringilla. Aenean placerat sodales nisl, ut maximus nisl convallis non. Vestibulum sit amet tempor massa. Curabitur eu dapibus nisl. Proin faucibus tristique tortor, luctus finibus dolor imperdiet eu. Fusce non ligula dictum ante auctor viverra.
+  </div>
+</div></div>
+<pre class="sg-markup"><code>&lt;div class=&quot;dwst-scroll-area&quot; style=&quot;height: 45px;&quot;&gt;
+  &lt;div class=&quot;dwst-scroll-area__content&quot;&gt;
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis, elit ut fringilla viverra, neque mauris maximus mauris, sed dapibus lectus massa in eros. Phasellus ullamcorper sapien arcu, id vestibulum dolor pellentesque et. Mauris sem magna, ultricies vel enim vitae, consequat bibendum quam. Aenean ultrices nulla ac condimentum porttitor. In venenatis aliquet lorem aliquet fringilla. Aenean placerat sodales nisl, ut maximus nisl convallis non. Vestibulum sit amet tempor massa. Curabitur eu dapibus nisl. Proin faucibus tristique tortor, luctus finibus dolor imperdiet eu. Fusce non ligula dictum ante auctor viverra.
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</section>
+<section id="section-2.14">
+<h3>2.14 Layout</h3>
+<p>The main layout component. The min-height wrapper is only used to make styleguide look less broken.</p>
+<div class="sg-example"><div style="min-height: 300px;">
+  <div class="dwst-base dwst-layout">
+    <div class="dwst-layout__background">
+      <div class="dwst-debug__background-guide">
+        <div class="dwst-debug__content-guide"></div>
+      </div>
+    </div>
+    <div class="dwst-layout__content-area dwst-scroll-area">
+      <div class="dwst-scroll-area__content">
+        <div class="dwst-log__clear"></div>
+        <div class="dwst-log__item dwst-log__item--gfx dwst-gfx" aria-hidden="true"><div class="dwst-gfx__content">
+          <div class="dwst-gfx__line"><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">H</span><span class="dwst-gfx__element">H</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">d</span><span class="dwst-gfx__element">d</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">T</span><span class="dwst-gfx__element">T</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">T</span><span class="dwst-gfx__element">T</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">d</span><span class="dwst-gfx__element">d</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">H</span><span class="dwst-gfx__element">H</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span></div>
+          <div class="dwst-gfx__line"><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span></div>
+          <div class="dwst-gfx__line"><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span></div>
+        <div class="dwst-gfx__background"><div class="dwst-debug__background-guide"><div class="dwst-debug__content-guide"></div></div></div>
+      </div></div>
+      <div class="dwst-log__item dwst-log__item--system dwst-log-entry"><span class="dwst-log-entry__time dwst-time">12:34<span class="dwst-time__sec">:56</span></span><span class="dwst-log-entry__direction dwst-direction dwst-direction--system">system:</span><span class="dwst-log-entry__content dwst-mlog"><span class="dwst-mlog__h1">Heading Example</span><br class="dwst-mlog__br" /><br class="dwst-mlog__br" />Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis, elit ut fringilla viverra, neque mauris maximus mauris, sed dapibus lectus massa in eros. Phasellus ullamcorper sapien arcu, id vestibulum dolor pellentesque et. Mauris sem magna, ultricies vel enim vitae, consequat bibendum quam. Aenean ultrices nulla ac condimentum porttitor. In venenatis aliquet lorem aliquet fringilla. Aenean placerat sodales nisl, ut maximus nisl convallis non. Vestibulum sit amet tempor massa. Curabitur eu dapibus nisl. Proin faucibus tristique tortor, luctus finibus dolor imperdiet eu. Fusce non ligula dictum ante auctor viverra.</span></div>
+      </div>
+    </div>
+    <div class="dwst-layout__notification-area dwst-notification">
+      <a href="#" class="dwst-notification__link js-auto-scroll-button">scroll to bottom</a>
+    </div>
+    <div class="dwst-layout__control-area">
+      <div class="dwst-bar">
+        <div class="dwst-bar__item dwst-time dwst-time--panel">14:04<span class="dwst-time__sec">:08</span></div>
+        <div class="dwst-bar__item dwst-bar__item--grow"><div class="dwst-prompt">
+          <div class="dwst-prompt__input">
+            <label for="sg-layout-input" style="position: absolute; left: -10000px;">command prompt</label>
+            <input class="dwst-text-input" id="sg-layout-input" type="text" value="">
+          </div>
+          <div class="dwst-prompt__button">
+            <button class="dwst-button dwst-button--send" aria-label="send"></button>
+          </div>
+        </div></div>
+        <div class="dwst-bar__item"><button class="dwst-button dwst-button--splash" aria-label="menu"></button></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+<pre class="sg-markup"><code>&lt;div style=&quot;min-height: 300px;&quot;&gt;
+  &lt;div class=&quot;dwst-base dwst-layout&quot;&gt;
+    &lt;div class=&quot;dwst-layout__background&quot;&gt;
+      &lt;div class=&quot;dwst-debug__background-guide&quot;&gt;
+        &lt;div class=&quot;dwst-debug__content-guide&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;dwst-layout__content-area dwst-scroll-area&quot;&gt;
+      &lt;div class=&quot;dwst-scroll-area__content&quot;&gt;
+        &lt;div class=&quot;dwst-log__clear&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;dwst-log__item dwst-log__item--gfx dwst-gfx&quot; aria-hidden=&quot;true&quot;&gt;&lt;div class=&quot;dwst-gfx__content&quot;&gt;
+          &lt;div class=&quot;dwst-gfx__line&quot;&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;H&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;H&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;d&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;d&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;T&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;T&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;T&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;T&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;d&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;d&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;H&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;H&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;dwst-gfx__line&quot;&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;dwst-gfx__line&quot;&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;dwst-gfx__background&quot;&gt;&lt;div class=&quot;dwst-debug__background-guide&quot;&gt;&lt;div class=&quot;dwst-debug__content-guide&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;dwst-log__item dwst-log__item--system dwst-log-entry&quot;&gt;&lt;span class=&quot;dwst-log-entry__time dwst-time&quot;&gt;12:34&lt;span class=&quot;dwst-time__sec&quot;&gt;:56&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;dwst-log-entry__direction dwst-direction dwst-direction--system&quot;&gt;system:&lt;/span&gt;&lt;span class=&quot;dwst-log-entry__content dwst-mlog&quot;&gt;&lt;span class=&quot;dwst-mlog__h1&quot;&gt;Heading Example&lt;/span&gt;&lt;br class=&quot;dwst-mlog__br&quot; /&gt;&lt;br class=&quot;dwst-mlog__br&quot; /&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis, elit ut fringilla viverra, neque mauris maximus mauris, sed dapibus lectus massa in eros. Phasellus ullamcorper sapien arcu, id vestibulum dolor pellentesque et. Mauris sem magna, ultricies vel enim vitae, consequat bibendum quam. Aenean ultrices nulla ac condimentum porttitor. In venenatis aliquet lorem aliquet fringilla. Aenean placerat sodales nisl, ut maximus nisl convallis non. Vestibulum sit amet tempor massa. Curabitur eu dapibus nisl. Proin faucibus tristique tortor, luctus finibus dolor imperdiet eu. Fusce non ligula dictum ante auctor viverra.&lt;/span&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;dwst-layout__notification-area dwst-notification&quot;&gt;
+      &lt;a href=&quot;#&quot; class=&quot;dwst-notification__link js-auto-scroll-button&quot;&gt;scroll to bottom&lt;/a&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;dwst-layout__control-area&quot;&gt;
+      &lt;div class=&quot;dwst-bar&quot;&gt;
+        &lt;div class=&quot;dwst-bar__item dwst-time dwst-time--panel&quot;&gt;14:04&lt;span class=&quot;dwst-time__sec&quot;&gt;:08&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;dwst-bar__item dwst-bar__item--grow&quot;&gt;&lt;div class=&quot;dwst-prompt&quot;&gt;
+          &lt;div class=&quot;dwst-prompt__input&quot;&gt;
+            &lt;label for=&quot;sg-layout-input&quot; style=&quot;position: absolute; left: -10000px;&quot;&gt;command prompt&lt;/label&gt;
+            &lt;input class=&quot;dwst-text-input&quot; id=&quot;sg-layout-input&quot; type=&quot;text&quot; value=&quot;&quot;&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;dwst-prompt__button&quot;&gt;
+            &lt;button class=&quot;dwst-button dwst-button--send&quot; aria-label=&quot;send&quot;&gt;&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;dwst-bar__item&quot;&gt;&lt;button class=&quot;dwst-button dwst-button--splash&quot; aria-label=&quot;menu&quot;&gt;&lt;/button&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</section>
+<section id="section-2.15">
+<h3>2.15 Debug</h3>
+<p>Used together with other elements to aid development. One of the two layout guides is currently invisible in styleguide because of some z-index problem.</p>
+<p>Default - Nothing should be visibler by default since we are talking about debugging functionalities</p>
+<p class="sg-modifier"><code>--guides</code> Show layout guides to help copy writers and gfx artists in content alignment</p>
+<div class="sg-example"><div class="dwst-debug dwst-debug--guides">
+  <div style="min-height: 300px;">
+    <div class="dwst-base dwst-layout">
+      <div class="dwst-layout__background">
+        <div class="dwst-debug__background-guide">
+          <div class="dwst-debug__content-guide"></div>
+        </div>
+      </div>
+      <div class="dwst-layout__content-area dwst-scroll-area">
+        <div class="dwst-scroll-area__content">
+          <div class="dwst-log__clear"></div>
+          <div class="dwst-log__item dwst-log__item--gfx dwst-gfx" aria-hidden="true"><div class="dwst-gfx__content">
+            <div class="dwst-gfx__line"><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">H</span><span class="dwst-gfx__element">H</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">d</span><span class="dwst-gfx__element">d</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">T</span><span class="dwst-gfx__element">T</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">T</span><span class="dwst-gfx__element">T</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">d</span><span class="dwst-gfx__element">d</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">H</span><span class="dwst-gfx__element">H</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span></div>
+            <div class="dwst-gfx__line"><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span></div>
+            <div class="dwst-gfx__line"><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element">.</span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element"> </span><span class="dwst-gfx__element">.</span></div>
+          <div class="dwst-gfx__background"><div class="dwst-debug__background-guide"><div class="dwst-debug__content-guide"></div></div></div>
+        </div></div>
+        <div class="dwst-log__item dwst-log__item--system dwst-log-entry"><span class="dwst-log-entry__time dwst-time">12:34<span class="dwst-time__sec">:56</span></span><span class="dwst-log-entry__direction dwst-direction dwst-direction--system">system:</span><span class="dwst-log-entry__content dwst-mlog"><span class="dwst-mlog__h1">Heading Example</span><br class="dwst-mlog__br" /><br class="dwst-mlog__br" />Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis, elit ut fringilla viverra, neque mauris maximus mauris, sed dapibus lectus massa in eros. Phasellus ullamcorper sapien arcu, id vestibulum dolor pellentesque et. Mauris sem magna, ultricies vel enim vitae, consequat bibendum quam. Aenean ultrices nulla ac condimentum porttitor. In venenatis aliquet lorem aliquet fringilla. Aenean placerat sodales nisl, ut maximus nisl convallis non. Vestibulum sit amet tempor massa. Curabitur eu dapibus nisl. Proin faucibus tristique tortor, luctus finibus dolor imperdiet eu. Fusce non ligula dictum ante auctor viverra.</span></div>
+        </div>
+      </div>
+      <div class="dwst-layout__notification-area dwst-notification">
+        <a href="#" class="dwst-notification__link js-auto-scroll-button">scroll to bottom</a>
+      </div>
+      <div class="dwst-layout__control-area">
+        <div class="dwst-bar">
+          <div class="dwst-bar__item dwst-time dwst-time--panel">14:04<span class="dwst-time__sec">:08</span></div>
+          <div class="dwst-bar__item dwst-bar__item--grow"><div class="dwst-prompt">
+            <div class="dwst-prompt__input">
+              <label for="sg-debug-input" style="position: absolute; left: -10000px;">command prompt</label>
+              <input class="dwst-text-input" id="sg-debug-input" type="text" value="">
+            </div>
+            <div class="dwst-prompt__button">
+              <button class="dwst-button dwst-button--send" aria-label="send"></button>
+            </div>
+          </div></div>
+          <div class="dwst-bar__item"><button class="dwst-button dwst-button--splash" aria-label="menu"></button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div>
+<pre class="sg-markup"><code>&lt;div class=&quot;dwst-debug dwst-debug{$modifiers}&quot;&gt;
+  &lt;div style=&quot;min-height: 300px;&quot;&gt;
+    &lt;div class=&quot;dwst-base dwst-layout&quot;&gt;
+      &lt;div class=&quot;dwst-layout__background&quot;&gt;
+        &lt;div class=&quot;dwst-debug__background-guide&quot;&gt;
+          &lt;div class=&quot;dwst-debug__content-guide&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;dwst-layout__content-area dwst-scroll-area&quot;&gt;
+        &lt;div class=&quot;dwst-scroll-area__content&quot;&gt;
+          &lt;div class=&quot;dwst-log__clear&quot;&gt;&lt;/div&gt;
+          &lt;div class=&quot;dwst-log__item dwst-log__item--gfx dwst-gfx&quot; aria-hidden=&quot;true&quot;&gt;&lt;div class=&quot;dwst-gfx__content&quot;&gt;
+            &lt;div class=&quot;dwst-gfx__line&quot;&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;H&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;H&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;d&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;d&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;T&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;T&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;T&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;T&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;d&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;d&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;H&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;H&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;/div&gt;
+            &lt;div class=&quot;dwst-gfx__line&quot;&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;/div&gt;
+            &lt;div class=&quot;dwst-gfx__line&quot;&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt; &lt;/span&gt;&lt;span class=&quot;dwst-gfx__element&quot;&gt;.&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;dwst-gfx__background&quot;&gt;&lt;div class=&quot;dwst-debug__background-guide&quot;&gt;&lt;div class=&quot;dwst-debug__content-guide&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;dwst-log__item dwst-log__item--system dwst-log-entry&quot;&gt;&lt;span class=&quot;dwst-log-entry__time dwst-time&quot;&gt;12:34&lt;span class=&quot;dwst-time__sec&quot;&gt;:56&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;dwst-log-entry__direction dwst-direction dwst-direction--system&quot;&gt;system:&lt;/span&gt;&lt;span class=&quot;dwst-log-entry__content dwst-mlog&quot;&gt;&lt;span class=&quot;dwst-mlog__h1&quot;&gt;Heading Example&lt;/span&gt;&lt;br class=&quot;dwst-mlog__br&quot; /&gt;&lt;br class=&quot;dwst-mlog__br&quot; /&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis, elit ut fringilla viverra, neque mauris maximus mauris, sed dapibus lectus massa in eros. Phasellus ullamcorper sapien arcu, id vestibulum dolor pellentesque et. Mauris sem magna, ultricies vel enim vitae, consequat bibendum quam. Aenean ultrices nulla ac condimentum porttitor. In venenatis aliquet lorem aliquet fringilla. Aenean placerat sodales nisl, ut maximus nisl convallis non. Vestibulum sit amet tempor massa. Curabitur eu dapibus nisl. Proin faucibus tristique tortor, luctus finibus dolor imperdiet eu. Fusce non ligula dictum ante auctor viverra.&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;dwst-layout__notification-area dwst-notification&quot;&gt;
+        &lt;a href=&quot;#&quot; class=&quot;dwst-notification__link js-auto-scroll-button&quot;&gt;scroll to bottom&lt;/a&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;dwst-layout__control-area&quot;&gt;
+        &lt;div class=&quot;dwst-bar&quot;&gt;
+          &lt;div class=&quot;dwst-bar__item dwst-time dwst-time--panel&quot;&gt;14:04&lt;span class=&quot;dwst-time__sec&quot;&gt;:08&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;dwst-bar__item dwst-bar__item--grow&quot;&gt;&lt;div class=&quot;dwst-prompt&quot;&gt;
+            &lt;div class=&quot;dwst-prompt__input&quot;&gt;
+              &lt;label for=&quot;sg-debug-input&quot; style=&quot;position: absolute; left: -10000px;&quot;&gt;command prompt&lt;/label&gt;
+              &lt;input class=&quot;dwst-text-input&quot; id=&quot;sg-debug-input&quot; type=&quot;text&quot; value=&quot;&quot;&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;dwst-prompt__button&quot;&gt;
+              &lt;button class=&quot;dwst-button dwst-button--send&quot; aria-label=&quot;send&quot;&gt;&lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;dwst-bar__item&quot;&gt;&lt;button class=&quot;dwst-button dwst-button--splash&quot; aria-label=&quot;menu&quot;&gt;&lt;/button&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</section>
+</main>
+</body>
+</html>
